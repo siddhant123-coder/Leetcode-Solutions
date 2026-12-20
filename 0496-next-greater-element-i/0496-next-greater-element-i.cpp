@@ -3,7 +3,6 @@ public:
     vector<int> nextGreaterElement(vector<int>&a, vector<int>&b) {
         vector<int> ans;
         int n=a.size(),m=b.size();
-        unordered_map<int,int> pos;
         for(int i=0;i<n;i++){
             int x=a[i];
             int j=0;
