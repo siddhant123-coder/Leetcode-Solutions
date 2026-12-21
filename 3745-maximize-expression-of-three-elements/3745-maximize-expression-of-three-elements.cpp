@@ -1,9 +1,19 @@
 class Solution {
 public:
     int maximizeExpressionOfThree(vector<int>&a) {
-        int n=size(a);
-        sort(begin(a),end(a));
-        // 1 2 4 5
-        return a[n-1]+a[n-2]-a[0];
+        //n
+        int n=a.size();
+        int mx=INT_MIN, mn=INT_MAX, smx=INT_MIN;
+        for(int i=0;i<n;i++){
+            mn=min(mn,a[i]);
+            if(a[i]>=mx) {
+                smx=mx;
+                mx=a[i];
+            }
+            else if(a[i] > smx && a[i] < mx) {
+                smx = a[i];
+            }
+        }
+        return mx+smx-mn;
     }
 };
