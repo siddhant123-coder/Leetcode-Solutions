@@ -7,8 +7,8 @@ public:
         if(k==mp.size()) return 0;//2==3 X
         else{
             vector<int> freq;
-            for(auto [val,fre]:mp) 
-                freq.push_back(fre);
+            for(auto x:mp) 
+                freq.push_back(x.second);
             sort(begin(freq),end(freq),greater<int>());
             int ans=0;
             int m=freq.size();
